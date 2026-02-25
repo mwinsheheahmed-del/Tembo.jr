@@ -1,0 +1,108 @@
+//S0101-0693
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Favourite Programming Languages</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form {
+            background-color: #FFFFE0;
+            padding: 25px;
+            width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .form p,
+        .form label {
+            text-align: left;
+        }
+
+        .form input[type="text"] {
+            width: 100%;
+            padding: 6px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 8px 15px;
+            margin-top: 10px;
+            margin-right: 5px;
+            border: none;
+            cursor: pointer;
+            background-color: grey;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <form class="form" id="voteForm" onsubmit="submitVote(event)">
+        <h1>Favourite Programming Languages</h1>
+
+        <label for="fullname">Your full name:</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name">
+
+        <p>Select Your Favourite Programming Languages:</p>
+
+        <label><input type="checkbox" name="language" value="Python"> Python</label><br>
+        <label><input type="checkbox" name="language" value="Javascript"> Javascript</label><br>
+        <label><input type="checkbox" name="language" value="C++"> C++</label><br>
+        <label><input type="checkbox" name="language" value="Java"> Java</label><br>
+
+        <button type="submit" id="sub-button">Submit Vote</button>
+        <button type="button" onclick="clearSelection()">Clear Selection</button>
+    </form>
+
+    <script>
+        function submitVote(event) {
+            event.preventDefault();
+            const name = document.getElementById('fullname').value.trim();
+
+            if (!name) {
+                alert("please enter your full name before submitting");
+                return;
+            }
+
+            const checkboxes = document.querySelectorAll('input[name="language"]:checked');
+            const selectedLanguages = Array.from(checkboxes).map(cb => cb.value);
+
+            if (selectedLanguages.length === 0) {
+                alert(`Thank you, ${name}, for voting! But you didn't select any programming language.`);
+                return;
+            }
+
+            selectedLanguages.forEach(lang => {
+                alert(`Thank you, ${name}, for voting for ${lang}!`);
+            });
+
+            alert(`Thank you, ${name}, for voting for ${selectedLanguages.length} programming languages!`);
+        }
+
+        function clearSelection() {
+            document.getElementById('fullname').value = '';
+            const checkboxes = document.querySelectorAll('input[name="language"]');
+            checkboxes.forEach(cb => cb.checked = false);
+        }
+    </script>
+
+</body>
+</html>
